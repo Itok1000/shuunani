@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   root "static_pages#top"
-  get 'static_pages/top', to: 'static_pages#top', as: 'top'
+  get "static_pages/top", to: "static_pages#top", as: "top"
   get "terms", to: "static_pages#terms"
   get "privacy", to: "static_pages#privacy"
   resources :posts, only: %i[ new create show index ]
