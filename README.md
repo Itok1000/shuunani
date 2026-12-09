@@ -1,25 +1,73 @@
-# README
+# Youは就NANI?
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+就活のモヤモヤを、ゲーム感覚で診断できるWebサービスです。
 
-Things you may want to cover:
+![Youは就NANI?](app/assets/images/ogp.png)
 
-* Ruby version
+**サービスURL:** https://shuunani.onrender.com/
 
-* System dependencies
+## サービス概要
 
-* Configuration
+「Youは就NANI?」は、就活に関する10問に回答すると、回答者の傾向を5種類の診断結果から判定するミニアプリです。
 
-* Database creation
+衛生面、プライド、人との付き合い方、過去の経験などをもとに、診断結果を表示します。
 
-* Database initialization
+## 想定されるユーザー層
 
-* How to run the test suite
+- 就職活動中で、自分の性格や行動傾向を客観的に振り返りたい人
+- 就活の悩みを、重く考えずに気軽に共有したい人
+- 診断結果をSNSでシェアして、友人と話題にしたい人
 
-* Services (job queues, cache servers, search engines, etc.)
+## サービスコンセプト
 
-* Deployment instructions
+就活に関するモヤモヤを、ネオン調のユニークなデザインとキャラクター性のある診断結果で楽しめる形にしました。
 
-* ...
-# shuunani
+難しい分析や診断を行うのではなく、短時間で遊べるエンターテインメントとして利用できる点を大切にしています。
+
+## サービスの利用イメージ
+
+1. トップページから「診断スタート」を押す
+2. 就活や生活習慣に関する10問に順番に回答する
+3. 診断結果と対応するキャラクターを確認する
+4. Xで診断結果をシェアする
+
+## ユーザー獲得について
+
+- 診断結果のユニークなテキストとOGP画像をXでシェアできる仕組みを通じて、自然な拡散を狙います
+- 就活、就活生、診断をテーマにしたSNS投稿やコミュニティでの紹介を想定しています
+
+## 差別化ポイント・推しポイント
+
+- 就活あるあるを、ユーモアを交えた診断に落とし込んでいる
+- 全10問で短時間に完結し、ログイン不要ですぐ利用できる
+- 診断結果ごとに専用の動的OGP画像を生成できる
+- ネオンカラーとサイバーテーマのデザインで、結果画面のシェア時にも個性が伝わる
+
+## 実装機能
+
+| 機能 | 内容 |
+| --- | --- |
+| 診断機能 | 全10問の回答から診断結果を判定 |
+| 結果表示 | 「就なに」「臭なに」「ぼっちちゃん」「喜多ちゃん」「標準」の5種類を表示 |
+| Xシェア | 診断結果をXでシェア |
+| 動的OGP | 診断結果に応じたOGP画像をMiniMagickで生成 |
+| ログイン不要 | アカウント登録なしで利用可能 |
+
+## 技術スタック
+
+| カテゴリ | 使用技術 |
+| --- | --- |
+| フロントエンド | Hotwire（Turbo / Stimulus）、Tailwind CSS 4 |
+| バックエンド | Ruby 3.4.13、Ruby on Rails 8.1.3 |
+| データベース | PostgreSQL 16 |
+| 画像生成 | MiniMagick / ImageMagick |
+| インフラ | Render |
+| 開発環境 | Docker / Docker Compose |
+
+## 開発環境の起動方法
+
+```bash
+docker compose up
+```
+
+起動後、`http://localhost:3000` にアクセスします。
