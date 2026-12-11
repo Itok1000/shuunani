@@ -21,6 +21,40 @@
   <p class="mb-8 text-base leading-8 text-[#e0e0e0]">圧倒的陽キャ！ 衛生観念バッチリ、メンタル安定、対人関係良好です。</p>
 <% end %>
 
+<% if @score_axes.present? %>
+  <section class="mx-auto mb-10 mt-8 w-full max-w-2xl border border-[#00ff66]/30 bg-[#101014]/80 p-5 text-left sm:p-8" aria-labelledby="score-breakdown-heading">
+    <h3 id="score-breakdown-heading" class="mb-6 text-xl font-bold text-white">診断スコア</h3>
+
+    <div class="mb-8 text-center">
+      <p class="text-sm tracking-widest text-[#00ff66]">就なに度</p>
+      <p class="my-2 font-mono text-5xl font-bold text-[#00ff66]"><%= @overall_score %><span class="text-2xl"> / 100</span></p>
+      <div class="h-3 overflow-hidden border border-[#00ff66]/40 bg-black" role="progressbar" aria-label="就なに度" aria-valuenow="<%= @overall_score %>" aria-valuemin="0" aria-valuemax="100">
+        <div class="h-full bg-[#00ff66] shadow-[0_0_12px_rgba(0,255,102,0.8)]" style="width: <%= @overall_score %>%"></div>
+      </div>
+    </div>
+
+    <div class="space-y-5">
+      <% @score_axes.each do |axis| %>
+        <div>
+          <div class="mb-2 flex items-baseline justify-between gap-4">
+            <span class="font-semibold text-white"><%= axis[:label] %></span>
+            <span class="font-mono text-sm text-[#00ff66]"><%= axis[:score] %> / <%= axis[:max] %>点</span>
+          </div>
+          <div class="h-2.5 overflow-hidden border border-white/15 bg-black" role="progressbar" aria-label="<%= axis[:label] %>: <%= axis[:score] %> / <%= axis[:max] %>点" aria-valuenow="<%= axis[:percentage] %>" aria-valuemin="0" aria-valuemax="100">
+            <div class="h-full bg-[#00ff66]" style="width: <%= axis[:percentage] %>%"></div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <p class="mt-6 border-t border-white/10 pt-4 text-sm leading-6 text-white/70">Q7・Q8の背景項目は合計点と判定に含まれますが、各軸のスコアには含めていません。</p>
+    <p class="mt-2 text-xs leading-5 text-white/50">※回答傾向をもとにしたエンタメ用の目安であり、性格診断や医学的・心理的な評価ではありません。こだわり度はQ10のみの参考値です。</p>
+    <% if @distance_message.present? %>
+      <p class="mt-5 border border-[#ff007f]/40 bg-[#ff007f]/5 px-4 py-3 text-center font-semibold text-white"><%= @distance_message %></p>
+    <% end %>
+  </section>
+<% end %>
+
 <a href="https://twitter.com/share"
   class="twitter-share-button inline-block border border-[#ff007f] bg-[#ff007f]/10 px-6 py-3 font-semibold tracking-widest text-white transition hover:bg-[#ff007f]/20 focus:outline-none focus:ring-2 focus:ring-[#00ff66] focus:ring-offset-2 focus:ring-offset-[#0a0a0c]"
   data-url="<%= request.original_url %>"
