@@ -68,4 +68,13 @@
   class="ml-4 inline-block border border-[#00ff66] bg-[#00ff66]/10 px-6 py-3 font-semibold tracking-widest text-white transition hover:bg-[#00ff66]/20 focus:outline-none focus:ring-2 focus:ring-[#00ff66] focus:ring-offset-2 focus:ring-offset-[#0a0a0c]">
   もう一回診断する
 </a>
+
+<span class="ml-4 inline-flex flex-col align-middle" data-controller="copy-url">
+  <button type="button"
+    class="border border-[#00ff66] bg-[#00ff66]/10 px-6 py-3 font-semibold tracking-widest text-white transition hover:bg-[#00ff66]/20 focus:outline-none focus:ring-2 focus:ring-[#00ff66] focus:ring-offset-2 focus:ring-offset-[#0a0a0c]"
+    data-action="click->copy-url#copy">
+    結果のURLをコピー
+  </button>
+  <p class="mt-3 text-sm text-white/70" role="status" aria-live="polite" data-copy-url-target="status"></p>
+</span>
 </main>
